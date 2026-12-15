@@ -1,0 +1,8 @@
+<x-app-layout>
+    <x-slot name="header"><h2 class="h4 mb-0 text-white">{{ $quiz->title }}</h2></x-slot>
+    <div class="container py-4">
+        <div class="row g-4"><div class="col-lg-8"><div class="card border-secondary text-white" style="background:#101713"><div class="card-body"><h4>{{ $quiz->title }}</h4><p class="text-secondary">{{ $quiz->description ?? 'Tidak ada deskripsi.' }}</p><ul class="text-secondary"><li>Jenis: {{ $quiz->type === 'exam' ? 'Ujian' : 'Kuis' }}</li><li>Durasi: {{ $quiz->duration_minutes ? $quiz->duration_minutes.' menit' : 'Tidak dibatasi' }}</li><li>Passing grade: {{ $quiz->passing_grade }}%</li><li>Batas percobaan: {{ $quiz->attempt_limit }}</li></ul>
+        @if($attempts->count() >= $quiz->attempt_limit)<button class="btn btn-secondary" disabled>Batas percobaan tercapai</button>@elseif(!$questions->count())<button class="btn btn-secondary" disabled>Belum ada soal</button>@else<form method="POST" action="{{ route('student.quiz.start',$quiz) }}">@csrf<button class="btn btn-success">Mulai Percobaan</button></form>@endif
+        </div></div></div><div class="col-lg-4"><div class="card border-secondary text-white" style="background:#101713"><div class="card-body"><h5>Riwayat</h5>@forelse($attempts as $attempt)<div class="border-bottom border-secondary py-2"><span>{{ $attempt->score ?? '-' }}%</span><span class="float-end badge {{ $attempt->passed ? 'bg-success' : 'bg-secondary' }}">{{ $attempt->passed ? 'Lulus' : 'Belum lulus' }}</span></div>@empty<p class="text-secondary mb-0">Belum ada percobaan.</p>@endforelse</div></div></div></div>
+    </div>
+</x-app-layout>
