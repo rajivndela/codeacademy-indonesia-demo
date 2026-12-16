@@ -4,7 +4,7 @@ Platform LMS pembelajaran pemrograman berbasis Laravel 12.
 
 ## Demo Statis Publik
 
-Demo siswa statis tersedia di [GitHub Pages](https://rajivndela.github.io/codeacademy-indonesia-demo/). Klik **Buka demo siswa** untuk mencoba dashboard, katalog 20 kursus gratis, 116 pelajaran, 116 latihan, 94 kuis dengan 1.056 soal, 20 tugas, dan 20 proyek akhir. Editor Monaco menyediakan sintaks untuk HTML, CSS, JavaScript, PHP, Python, TypeScript, SQL, Bash, dan Dart. HTML/CSS dipratinjau dalam iframe terisolasi, JavaScript dijalankan di Web Worker dengan batas waktu, dan bahasa lain hanya tersedia sebagai editor.
+Demo siswa statis tersedia di [GitHub Pages](https://rajivndela.github.io/codeacademy-indonesia-demo/). Klik **Buka demo siswa** untuk mencoba dashboard, katalog 20 kursus gratis, 116 pelajaran, 116 latihan, 94 kuis dengan 1.056 soal, 20 tugas, dan 20 proyek akhir. Editor Monaco menyediakan sintaks untuk HTML, CSS, JavaScript, PHP, Python, TypeScript, SQL, Bash, dan Dart. HTML/CSS dipratinjau dalam iframe terisolasi, JavaScript dijalankan di Web Worker dengan batas waktu, dan bahasa lain hanya tersedia sebagai editor. Pratinjau lama dikosongkan saat kode diubah; kode HTML/CSS kosong atau tidak lolos pemeriksaan tidak menghasilkan pratinjau.
 
 Halaman ini hanya simulasi frontend: tidak menjalankan Laravel atau memakai database. Progres tersimpan di browser yang sedang digunakan; login sungguhan, pembayaran, pengumpulan tugas/proyek, sertifikat resmi, dan sinkronisasi antarperangkat tidak tersedia.
 

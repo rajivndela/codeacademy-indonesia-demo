@@ -132,6 +132,29 @@ test('previews sanitized HTML and applies CSS in the isolated frame', async ({ p
     await expect(preview.getByRole('heading', { name: 'Pratinjau CSS' })).toHaveCSS('color', 'rgb(255, 0, 0)');
 });
 
+test('hides stale output when HTML or CSS is incomplete or invalid', async ({ page }) => {
+    await page.goto('/#editor');
+    await expect(page.locator('.monaco-editor')).toBeVisible();
+    const preview = page.frameLocator('#preview-frame');
+
+    await page.locator('#editor-language').selectOption('html');
+    await replaceEditorCode(page, '<!doctype html><html><body><h1>Hasil valid</h1></body></html>');
+    await page.getByRole('button', { name: 'Jalankan kode' }).click();
+    await expect(preview.getByRole('heading', { name: 'Hasil valid' })).toBeVisible();
+
+    await replaceEditorCode(page, '<h1>Tag belum ditutup');
+    await expect(preview.getByRole('heading')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Jalankan kode' }).click();
+    await expect(page.locator('#editor-notice')).toContainText('Perbaiki struktur HTML');
+    await expect(preview.getByRole('heading')).toHaveCount(0);
+
+    await page.locator('#editor-language').selectOption('css');
+    await replaceEditorCode(page, 'h1 { color red; }');
+    await page.getByRole('button', { name: 'Jalankan kode' }).click();
+    await expect(page.locator('#editor-notice')).toContainText('Perbaiki CSS');
+    await expect(preview.getByRole('heading')).toHaveCount(0);
+});
+
 test('runs JavaScript in a timed worker and keeps other languages editor-only', async ({ page }) => {
     await page.goto('/#editor');
     await expect(page.locator('.monaco-editor')).toBeVisible();

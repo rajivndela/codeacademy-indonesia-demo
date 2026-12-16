@@ -514,6 +514,112 @@ function htmlCssPreviewDocument(html, css = '') {
     return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}"><style>body{font-family:system-ui,sans-serif;padding:1rem}${safeStyles}</style></head><body>${body}</body></html>`;
 }
 
+function validateCssStructure(source) {
+    const stack = [];
+    const matchingClose = { '(': ')', '[': ']', '{': '}' };
+    let quote = '';
+    let quoteStart = -1;
+    let escaped = false;
+    let inComment = false;
+    let commentStart = -1;
+    let hasRuleBlock = false;
+
+    for (let index = 0; index < source.length; index += 1) {
+        const character = source[index];
+        const nextCharacter = source[index + 1];
+
+        if (inComment) {
+            if (character === '*' && nextCharacter === '/') {
+                inComment = false;
+                index += 1;
+            }
+            continue;
+        }
+        if (quote) {
+            if (escaped) escaped = false;
+            else if (character === '\\') escaped = true;
+            else if (character === quote) quote = '';
+            continue;
+        }
+        if (character === '/' && nextCharacter === '*') {
+            inComment = true;
+            commentStart = index;
+            index += 1;
+            continue;
+        }
+        if (character === '"' || character === "'") {
+            quote = character;
+            quoteStart = index;
+            continue;
+        }
+        if (Object.hasOwn(matchingClose, character)) {
+            if (character === '{' && !stack.some(({ character: open }) => open === '(' || open === '[')) {
+                hasRuleBlock = true;
+            }
+            stack.push({ character, index });
+            continue;
+        }
+        if (character === ')' || character === ']' || character === '}') {
+            const opening = stack.pop();
+            if (!opening || matchingClose[opening.character] !== character) {
+                return {
+                    message: `Tanda penutup ${character} tidak memiliki pasangan yang cocok.`,
+                    line: source.slice(0, index).split(/\r\n|\r|\n/).length,
+                };
+            }
+        }
+    }
+
+    if (inComment) {
+        return {
+            message: 'Komentar CSS belum ditutup dengan */.',
+            line: source.slice(0, commentStart).split(/\r\n|\r|\n/).length,
+        };
+    }
+    if (quote) {
+        return {
+            message: 'String CSS belum ditutup.',
+            line: source.slice(0, quoteStart).split(/\r\n|\r|\n/).length,
+        };
+    }
+    if (stack.length) {
+        const opening = stack.at(-1);
+        return {
+            message: `Blok CSS belum lengkap; tambahkan ${matchingClose[opening.character]}.`,
+            line: source.slice(0, opening.index).split(/\r\n|\r|\n/).length,
+        };
+    }
+    if (!hasRuleBlock) {
+        return { message: 'Tulis setidaknya satu aturan CSS lengkap sebelum melihat pratinjau.', line: 1 };
+    }
+
+    const stylesheet = new CSSStyleSheet();
+    try {
+        stylesheet.replaceSync(source);
+    } catch (error) {
+        return { message: `CSS tidak dapat diproses: ${error.message}`, line: 1 };
+    }
+
+    const styleRules = [];
+    const collectStyleRules = (rules) => {
+        for (const rule of rules) {
+            if (rule.type === CSSRule.STYLE_RULE) styleRules.push(rule);
+            if (rule.cssRules) collectStyleRules(rule.cssRules);
+        }
+    };
+    collectStyleRules(stylesheet.cssRules);
+
+    if (!styleRules.length || styleRules.some((rule) => rule.style.length === 0)) {
+        return { message: 'CSS harus memiliki aturan dengan deklarasi properti yang valid.', line: 1 };
+    }
+
+    return null;
+}
+
+function clearPreview(preview = document.querySelector('#preview-frame')) {
+    if (preview) preview.srcdoc = '';
+}
+
 function appendOutput(text) {
     const output = document.querySelector('#runner-output');
     if (!output) return;
@@ -601,8 +707,10 @@ function runCurrentCode() {
     const preview = document.querySelector('#preview-frame');
     const notice = document.querySelector('#editor-notice');
     const diagnostic = document.querySelector('#editor-diagnostic');
+    clearPreview(preview);
     if (!source.trim()) {
         notice.textContent = 'Editor kosong. Tulis kode sebelum menjalankan.';
+        diagnostic.textContent = 'Tidak ada kode untuk dipratinjau.';
         return;
     }
     if (!RUNNABLE_LANGUAGES.has(language)) {
@@ -626,6 +734,13 @@ function runCurrentCode() {
         }
         preview.srcdoc = htmlCssPreviewDocument(source);
         notice.textContent = 'Pratinjau HTML/CSS diperbarui. Script dalam dokumen HTML dinonaktifkan.';
+        return;
+    }
+
+    const validation = validateCssStructure(source);
+    if (validation) {
+        diagnostic.textContent = `Baris ${validation.line}: ${validation.message}`;
+        notice.textContent = 'Perbaiki CSS sebelum membuka pratinjau.';
         return;
     }
 
@@ -667,9 +782,11 @@ async function setupEditor() {
     editorInstance.onDidChangeModelContent(() => {
         window.clearTimeout(editorSaveTimer);
         editorSaveTimer = window.setTimeout(() => saveEditorDraft(languageSelect.value), 250);
+        clearPreview();
         updateEditorDiagnostics();
     });
     languageSelect.addEventListener('change', () => {
+        clearPreview();
         saveEditorDraft(state.activeLanguage);
         state.activeLanguage = languageSelect.value;
         saveState();

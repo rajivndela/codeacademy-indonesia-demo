@@ -11,7 +11,7 @@ Yang dapat dicoba:
 - 20 kursus gratis, 116 pelajaran, 116 latihan, 94 kuis (1.056 soal), 20 tugas, dan 20 proyek akhir.
 - Pencarian katalog, materi pelajaran, latihan kode awal, serta penyimpanan progres dan hasil kuis di browser.
 - Editor Monaco untuk HTML, CSS, JavaScript, PHP, Python, TypeScript, SQL, Bash, dan Dart.
-- Pratinjau HTML/CSS di iframe terisolasi; JavaScript berjalan di Web Worker terpisah dengan batas waktu 2,5 detik. PHP, Python, TypeScript, SQL, Bash, dan Dart hanya editor.
+- Pratinjau HTML/CSS di iframe terisolasi. Hasil lama dikosongkan saat kode diedit; pratinjau tidak ditampilkan untuk HTML/CSS kosong atau yang gagal pemeriksaan. JavaScript berjalan di Web Worker terpisah dengan batas waktu 2,5 detik. PHP, Python, TypeScript, SQL, Bash, dan Dart hanya editor.
 
 Batasan:
 
