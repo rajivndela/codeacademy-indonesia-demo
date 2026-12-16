@@ -8,7 +8,7 @@ Demo siswa statis tersedia di [GitHub Pages](https://rajivndela.github.io/codeac
 
 Halaman ini hanya simulasi frontend: tidak menjalankan Laravel atau memakai database. Progres tersimpan di browser yang sedang digunakan; login sungguhan, pembayaran, pengumpulan tugas/proyek, sertifikat resmi, dan sinkronisasi antarperangkat tidak tersedia.
 
-Konten publik diekspor dari kursus Laravel yang berstatus terbit dan gratis. Untuk memperbarui snapshot setelah kurikulum siap, jalankan `npm run export:pages-content`, lalu `npm run build:pages`. Build menghasilkan JavaScript dan CSS Monaco di `static-demo-assets/`; sertakan folder itu bersama `index.html`, `static-demo.css`, dan `static-demo-content.json` saat menerbitkan GitHub Pages. Ekspor hanya menyertakan konten kursus publik, bukan akun atau data siswa.
+Konten publik diekspor dari kursus Laravel yang berstatus terbit dan gratis. Untuk memperbarui snapshot setelah kurikulum siap, jalankan `npm run export:pages-content`, lalu `npm run build:pages`. Build menghasilkan JavaScript dan CSS Monaco di `static-demo-assets/`; sertakan folder itu bersama `index.html`, `static-demo.css`, `.nojekyll`, dan `static-demo-content.json` saat menerbitkan GitHub Pages. `.nojekyll` diperlukan agar Pages tidak mengabaikan chunk Monaco yang namanya diawali garis bawah. Ekspor hanya menyertakan konten kursus publik, bukan akun atau data siswa.
 
 ## Persyaratan
 

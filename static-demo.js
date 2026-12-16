@@ -145,7 +145,6 @@ function shell(content, activeView) {
             <div class="sidebar-bottom">
                 <p>Simulasi statis · Tidak ada akun sungguhan</p>
                 <button class="button button-small" type="button" data-action="reset">Reset progres demo</button>
-                <a class="small" href="https://github.com/rajivndela/codeacademy-indonesia-demo" target="_blank" rel="noopener noreferrer">Lihat repositori ↗</a>
             </div>
         </aside>
         <div class="main-area">

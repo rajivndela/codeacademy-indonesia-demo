@@ -4,7 +4,7 @@
 
 Demo siswa publik: <https://rajivndela.github.io/codeacademy-indonesia-demo/>
 
-GitHub Pages menyajikan halaman statis dari root branch `main`; tidak menjalankan Laravel/PHP dan tidak memerlukan database, akun, password, atau kartu pembayaran. Konten kursus ada dalam `static-demo-content.json`; editor Monaco dan worker lokalnya dibangun ke `static-demo-assets/`.
+GitHub Pages menyajikan halaman statis dari root branch `main`; tidak menjalankan Laravel/PHP dan tidak memerlukan database, akun, password, atau kartu pembayaran. Konten kursus ada dalam `static-demo-content.json`; editor Monaco dan worker lokalnya dibangun ke `static-demo-assets/`. File `.nojekyll` di root memastikan seluruh chunk Monaco, termasuk file yang diawali garis bawah, ikut diterbitkan.
 
 Yang dapat dicoba:
 
@@ -21,7 +21,7 @@ Batasan:
 - Pengumpulan tugas/proyek tidak tersedia. Progres dan nilai kuis tidak disinkronkan ke server.
 - Siapa pun yang memiliki URL dapat membuka demo publik. Jangan memasukkan informasi pribadi.
 
-Perbarui snapshot konten dari database Laravel yang berisi kursus terbit dan gratis dengan `npm run export:pages-content`, kemudian bangun bundle Monaco dengan `npm run build:pages`. Hasil ekspor tidak memuat akun atau data siswa. Commit folder `static-demo-assets/` bersama halaman dan JSON konten untuk deployment GitHub Pages.
+Perbarui snapshot konten dari database Laravel yang berisi kursus terbit dan gratis dengan `npm run export:pages-content`, kemudian bangun bundle Monaco dengan `npm run build:pages`. Hasil ekspor tidak memuat akun atau data siswa. Commit `.nojekyll`, folder `static-demo-assets/`, halaman, dan JSON konten untuk deployment GitHub Pages.
 
 Jalankan pengujian halaman statis secara lokal dengan:
 

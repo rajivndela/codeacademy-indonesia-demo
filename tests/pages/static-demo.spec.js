@@ -53,6 +53,7 @@ test('opens the student demo without real credentials', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Selamat datang, Siswa Demo' })).toBeVisible();
     await expect(page.getByText('Tidak ada akun sungguhan', { exact: false }).first()).toBeVisible();
     await expect(page.locator('.stats-grid .stat-value').nth(3)).toHaveText('20');
+    await expect(page.getByRole('link', { name: 'Lihat repositori' })).toHaveCount(0);
 });
 
 test('filters the catalog and opens the complete course outline', async ({ page }) => {
