@@ -2,6 +2,12 @@
 
 Platform LMS pembelajaran pemrograman berbasis Laravel 12.
 
+## Demo Statis Publik
+
+Demo siswa statis tersedia di [GitHub Pages](https://rajivndela.github.io/codeacademy-indonesia-demo/). Klik **Buka demo siswa** untuk mencoba dashboard, katalog, materi, progres, dan pratinjau HTML tanpa membuat akun.
+
+Halaman ini hanya simulasi frontend: tidak menjalankan Laravel atau memakai database. Progres tersimpan di browser yang sedang digunakan; login sungguhan, pembayaran, sertifikat resmi, dan sinkronisasi antarperangkat tidak tersedia. Kode pada editor hanya menampilkan pratinjau HTML terisolasi, bukan menjalankan JavaScript atau kode server.
+
 ## Persyaratan
 
 - Windows 10/11
@@ -85,7 +91,7 @@ Seeder katalog memerlukan akun administrator yang sudah ada dan tidak membuat at
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-## Akun Demo Lokal
+## Akun Demo Pengembangan Lokal
 
 | Role | Email | Password |
 |---|---|---|
@@ -93,7 +99,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 | Instruktur | instruktur@codeacademy.test | password |
 | Siswa | siswa@codeacademy.test | password |
 
-Ubah atau hapus akun demo sebelum deployment produksi.
+Kredensial ini hanya untuk pengembangan lokal dan tidak digunakan oleh demo GitHub Pages. Ubah atau hapus akun demo sebelum deployment produksi.
 
 ## Navigasi dan Riwayat Transaksi
 
