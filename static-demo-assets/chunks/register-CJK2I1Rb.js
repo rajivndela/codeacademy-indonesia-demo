@@ -1,0 +1,1 @@
+import{_ as r}from"../static-demo.js";import{r as t}from"./_.contribution-D6yrhZEx.js";import"./editor.api-CkPZpDt_.js";t({id:"dart",extensions:[".dart"],aliases:["Dart","dart"],mimetypes:["text/x-dart-source","text/x-dart"],loader:()=>r(()=>import("./dart-BOtBlQCF.js"),[],import.meta.url)});

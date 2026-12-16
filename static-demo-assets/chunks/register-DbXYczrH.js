@@ -1,0 +1,1 @@
+import{_ as p}from"../static-demo.js";import{r as i}from"./_.contribution-D6yrhZEx.js";import"./editor.api-CkPZpDt_.js";i({id:"php",extensions:[".php",".php4",".php5",".phtml",".ctp"],aliases:["PHP","php"],mimetypes:["application/x-php"],loader:()=>p(()=>import("./php-BBUBE1dy.js"),[],import.meta.url)});

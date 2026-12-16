@@ -1,0 +1,1 @@
+import{_ as r}from"../static-demo.js";import{r as e}from"./_.contribution-D6yrhZEx.js";import"./editor.api-CkPZpDt_.js";e({id:"shell",extensions:[".sh",".bash"],aliases:["Shell","sh"],loader:()=>r(()=>import("./shell-DiJ1NA_G.js"),[],import.meta.url)});

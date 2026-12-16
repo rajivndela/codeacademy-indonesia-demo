@@ -1,0 +1,1 @@
+import{_ as s}from"../static-demo.js";import{r as e}from"./_.contribution-D6yrhZEx.js";import"./editor.api-CkPZpDt_.js";e({id:"css",extensions:[".css"],aliases:["CSS","css"],mimetypes:["text/css"],loader:()=>s(()=>import("./css-DdJfP1eB.js"),[],import.meta.url)});
